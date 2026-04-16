@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Printgraph Group — Pagani Consulting</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafaf9; color: #1a1a18; line-height: 1.6; }
+  .page { max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; background: #E6F1FB; color: #0C447C; letter-spacing: 0.06em; text-transform: uppercase; }
+  .hero-name { font-size: 32px; font-weight: 500; color: #1a1a18; margin: 0.75rem 0 0.25rem; line-height: 1.2; }
+  .hero-sub { font-size: 16px; color: #6b6b68; margin-bottom: 2.5rem; }
+  .divider { border: none; border-top: 0.5px solid #e0dfd8; margin: 2.5rem 0; }
+  .section-label { font-size: 11px; font-weight: 500; color: #9b9b97; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 2rem; }
+  .kpi-card { background: #f1f0e8; border-radius: 8px; padding: 1rem; }
+  .kpi-label { font-size: 12px; color: #6b6b68; margin-bottom: 4px; }
+  .kpi-value { font-size: 24px; font-weight: 500; color: #1a1a18; }
+  .kpi-value.danger { color: #A32D2D; }
+  .kpi-note { font-size: 11px; color: #9b9b97; margin-top: 2px; }
+  .trend-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .trend-label { font-size: 12px; color: #6b6b68; width: 36px; flex-shrink: 0; }
+  .trend-bar-bg { flex: 1; height: 7px; background: #e8e7df; border-radius: 4px; overflow: hidden; }
+  .trend-bar { height: 7px; border-radius: 4px; }
+  .trend-note { font-size: 12px; color: #6b6b68; width: 36px; text-align: right; flex-shrink: 0; }
+  .signal-card { background: #ffffff; border: 0.5px solid #e0dfd8; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 10px; cursor: pointer; transition: border-color 0.15s; }
+  .signal-card:hover { border-color: #b4b2a9; }
+  .signal-header { display: flex; align-items: center; gap: 12px; }
+  .signal-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .signal-icon.warn { background: #FAEEDA; }
+  .signal-icon.info { background: #E6F1FB; }
+  .signal-icon.neutral { background: #F1EFE8; }
+  .signal-title { font-size: 14px; font-weight: 500; color: #1a1a18; flex: 1; }
+  .chevron { font-size: 11px; color: #9b9b97; transition: transform 0.2s; }
+  .chevron.open { transform: rotate(180deg); }
+  .signal-body { font-size: 13px; color: #6b6b68; line-height: 1.6; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid #e8e7df; display: none; }
+  .signal-body.open { display: block; }
+  .proposition { background: #E1F5EE; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
+  .proposition p { font-size: 15px; color: #085041; line-height: 1.7; }
+  .proposition .author { font-size: 13px; color: #0F6E56; margin-top: 1rem; font-weight: 500; }
+  .profile-row { display: flex; align-items: center; gap: 14px; margin-bottom: 1rem; }
+  .initials { width: 46px; height: 46px; border-radius: 50%; background: #E6F1FB; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 14px; color: #0C447C; flex-shrink: 0; }
+  .profile-name { font-size: 16px; font-weight: 500; color: #1a1a18; }
+  .profile-role { font-size: 13px; color: #6b6b68; }
+  .profile-desc { font-size: 13px; color: #6b6b68; line-height: 1.6; margin-bottom: 2rem; }
+  .cta-block { border: 0.5px solid #e0dfd8; border-radius: 12px; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; background: #ffffff; }
+  .cta-text { font-size: 15px; font-weight: 500; color: #1a1a18; }
+  .cta-sub { font-size: 13px; color: #6b6b68; margin-top: 3px; }
+  .cta-btn { display: inline-block; background: #1a1a18; color: #fafaf9; border: none; border-radius: 8px; padding: 11px 22px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .cta-btn:hover { background: #2c2c2a; }
+  .watermark { font-size: 11px; color: #b4b2a9; text-align: center; margin-top: 3.5rem; }
+  @media (max-width: 480px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-name { font-size: 26px; }
+    .cta-block { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <span class="tag">Preparato per</span>
+  <h1 class="hero-name">Roberto Levi Acobas</h1>
+  <p class="hero-sub">CEO, Gruppo Printgraph · Settimo Milanese</p>
+
+  <p class="section-label">Fotografia dell'azienda</p>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Fatturato (2022)</div>
+      <div class="kpi-value">€9,5M</div>
+      <div class="kpi-note">Printgraph Solutions S.r.l.</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Variazione 2021→2023</div>
+      <div class="kpi-value danger">−28%</div>
+      <div class="kpi-note">Tendenza cumulativa</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Dimensione gruppo</div>
+      <div class="kpi-value">51–200</div>
+      <div class="kpi-note">Dipendenti · 3 continenti</div>
+    </div>
+  </div>
+
+  <p class="section-label">Andamento fatturato</p>
+  <div style="margin-bottom: 2rem;">
+    <div class="trend-row">
+      <span class="trend-label">2021</span>
+      <div class="trend-bar-bg"><div class="trend-bar" style="width:100%; background:#378ADD;"></div></div>
+      <span class="trend-note" style="color:#378ADD;">base</span>
+    </div>
+    <div class="trend-row">
+      <span class="trend-label">2022</span>
+      <div class="trend-bar-bg"><div class="trend-bar" style="width:86%; background:#EF9F27;"></div></div>
+      <span class="trend-note" style="color:#EF9F27;">−14%</span>
+    </div>
+    <div class="trend-row">
+      <span class="trend-label">2023</span>
+      <div class="trend-bar-bg"><div class="trend-bar" style="width:72%; background:#E24B4A;"></div></div>
+      <span class="trend-note" style="color:#E24B4A;">−28%</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-label">Segnali operativi osservati — clicca per approfondire</p>
+
+  <div class="signal-card" onclick="toggle(this)">
+    <div class="signal-header">
+      <div class="signal-icon warn">📉</div>
+      <div class="signal-title">Calo strutturale del fatturato</div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="signal-body">
+      Tre anni consecutivi di contrazione. In presenza di brevetti attivi e distribuzione internazionale, il gap non è di prodotto — è più probabilmente di processo commerciale, pricing o allocazione delle risorse su segmenti a marginalità diversa. Vale la pena capire dove si perde il valore.
+    </div>
+  </div>
+
+  <div class="signal-card" onclick="toggle(this)">
+    <div class="signal-header">
+      <div class="signal-icon info">🏛️</div>
+      <div class="signal-title">Struttura multi-entità non integrata</div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="signal-body">
+      Due S.r.l. distinte su indirizzi adiacenti, stessa governance. Questa configurazione introduce complessità nel reporting consolidato, nell'allocazione dei costi comuni e nel controllo di gestione. Spesso rimane non formalizzata finché non diventa un problema visibile.
+    </div>
+  </div>
+
+  <div class="signal-card" onclick="toggle(this)">
+    <div class="signal-header">
+      <div class="signal-icon warn">⚙️</div>
+      <div class="signal-title">Salto di categoria: da consumabili a capital equipment</div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="signal-body">
+      La partnership Landa Digital Printing (2023) porta nel portafoglio macchine da stampa ad alto valore. Vendita, installazione, post-vendita e gestione del ciclo di vita di capital equipment richiedono processi operativi strutturalmente diversi rispetto ai consumabili — e la stessa struttura non può servire entrambi con la stessa efficienza.
+    </div>
+  </div>
+
+  <div class="signal-card" onclick="toggle(this)">
+    <div class="signal-header">
+      <div class="signal-icon neutral">🌍</div>
+      <div class="signal-title">Espansione internazionale senza struttura dedicata visibile</div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="signal-body">
+      Filiali operative in Olanda e Malaysia, mercati sviluppati in Francia e Germania. La comunicazione pubblica non evidenzia una struttura di management internazionale formalizzata. Coordinare sedi in fusi orari diversi senza processi standardizzati è uno dei principali driver di inefficienza nascosta nelle PMI che scalano oltre confine.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <p class="section-label">Una proposta concreta</p>
+  <div class="proposition">
+    <p>Quello che ho descritto sopra non è una diagnosi — è un'ipotesi costruita su dati pubblici. Potrei sbagliarmi su tutto, o su qualcosa. Per questo non vendo progetti: offro una giornata diagnostica gratuita, senza impegno successivo, per capire insieme se c'è davvero spazio per lavorare.</p>
+    <div class="author">— Lorenzo Pagani, Pagani Consulting</div>
+  </div>
+
+  <p class="section-label">Chi sono</p>
+  <div class="profile-row">
+    <div class="initials">LP</div>
+    <div>
+      <div class="profile-name">Lorenzo Pagani</div>
+      <div class="profile-role">Consulente operativo · PMI manifatturiere lombarde</div>
+    </div>
+  </div>
+  <p class="profile-desc">Specializzato in operations, lean manufacturing e supply chain per aziende tra 0 e 50 dipendenti. Provengo da un percorso di management operativo diretto — non da una carriera in consulenza. Lavoro su progetti di 2-3 mesi con obiettivi misurabili concordati prima di iniziare.</p>
+
+  <div class="cta-block">
+    <div>
+      <div class="cta-text">Una conversazione di 20 minuti</div>
+      <div class="cta-sub">Nessuna presentazione. Solo domande.</div>
+    </div>
+    <a class="cta-btn" href="https://www.linkedin.com/in/lorenzo-pagani-consulting" target="_blank">Scrivimi su LinkedIn</a>
+  </div>
+
+  <p class="watermark">Pagani Consulting · pagina preparata su misura per Printgraph Group · aprile 2026</p>
+</div>
+
+<script>
+function toggle(card) {
+  var body = card.querySelector('.signal-body');
+  var chevron = card.querySelector('.chevron');
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
